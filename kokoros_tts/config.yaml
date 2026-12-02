@@ -1,0 +1,26 @@
+name: "Kokoros Rust TTS (ONNX INT8)"
+version: "1.0.0"
+slug: "kokoros_tts"
+description: "Fast offline Rust Kokoro-82M TTS server using ONNX Runtime (INT8/FP32) with OpenAI-compatible API"
+url: "https://github.com/lucasjinreal/Kokoros"
+arch:
+  - amd64
+startup: services
+init: false
+ports:
+  8881/tcp: 8881
+ports_description:
+  8881/tcp: "Kokoros OpenAI-compatible TTS API"
+map:
+  - type: data
+    read_only: false
+options:
+  model_variant: int8
+  instances: 1
+  default_voice: bm_george
+  rust_log: info
+schema:
+  model_variant: list(int8|fp32)
+  instances: int(1,4)
+  default_voice: str
+  rust_log: list(error|warn|info|debug)
